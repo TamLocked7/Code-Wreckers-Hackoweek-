@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Shoe Wrack</title>
+<style>
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+  }
+
+  header {
+    background: #111;
+    color: #fff;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-size: 2em;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+  nav a:hover {
+    color: #e60023;
+  }
+
+  /* Slideshow */
+  .slideshow {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    height: 420px;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    background: #000;
+  }
+
+  .slide-track {
+    display: flex;
+    width: 600%;
+    height: 100%;
+    animation: slide 24s infinite;
+  }
+
+  .slide {
+    flex: 1 0 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #000;
+  }
+
+  .slide img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+  }
+
+  .slide h2 {
+    position: absolute;
+    bottom: 25px;
+    left: 40px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 12px 24px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 2em;
+    font-weight: 700;
+  }
+
+  @keyframes slide {
+    0%, 16.66% { transform: translateX(0%); }
+    16.67%, 33.32% { transform: translateX(-100%); }
+    33.33%, 49.98% { transform: translateX(-200%); }
+    49.99%, 66.64% { transform: translateX(-300%); }
+    66.65%, 83.3% { transform: translateX(-400%); }
+    83.31%, 100% { transform: translateX(-500%); }
+  }
+
+  /* Products Grid */
+  .products {
+    max-width: 1000px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    padding: 0 20px;
+  }
+  .product {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  }
+  .product img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+  .product-info {
+    padding: 15px 20px;
+  }
+  .product-info h3 {
+    font-size: 1.1em;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .prices {
+    font-size: 0.95em;
+  }
+  .sale {
+    color: #e60023;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  .original {
+    color: #888;
+    text-decoration: line-through;
+  }
+
+  footer {
+    background: #111;
+    color: #bbb;
+    text-align: center;
+    padding: 25px;
+    font-size: 0.9em;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Shoe Wrack</div>
+  <nav>
+    <a href="#">Sneakers</a>
+    <a href="#">Apparel</a>
+    <a href="#">Collectibles</a>
+    <a href="#">New Arrivals</a>
+  </nav>
+</header>
+
+<section class="slideshow">
+  <div class="slide-track">
+    <div class="slide">
+      <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/4400cce9-947e-48de-8b8f-4f1beb06c047/air-max-excee-womens-shoe-jKsgMj.jpg" alt="AirMax Xtreme" />
+      <h2>AirMax Xtreme</h2>
+    </div>
+    <div class="slide">
+      <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/d4413d66-0de9-486c-8f43-530963dc2905/wmns-air-jordan-1-retro-hi-og.png" alt="Retro High OG" />
+      <h2>Retro High OG</h2>
+    </div>
+    <div class="slide">
+      <img src="https://cdn.shopify.com/s/files/1/0274/9369/7873/products/nike-air-force-1-low-07-white-white-white-1_800x.jpg?v=1675866390" alt="Nike Air Force 1" />
+      <h2>Nike Air Force 1</h2>
+    </div>
+    <div class="slide">
+      <img src="https://cdn.shopify.com/s/files/1/0249/2952/4230/products/adidas-yeezy-boost-350-v2-core-black-red-6_600x.jpg?v=1649956685" alt="Yeezy Boost 350" />
+      <h2>Yeezy Boost 350</h2>
+    </div>
+    <div class="slide">
+      <img src="https://cdn.shopify.com/s/files/1/0431/1603/9182/products/puma-rs-x-toy-story-sneaker-372885_600x.jpg?v=1664394813" alt="Puma RS-X" />
+      <h2>Puma RS-X</h2>
+    </div>
+    <div class="slide">
+      <img src="https://cdn.shopify.com/s/files/1/0073/5179/5447/products/converse-chuck-taylor-all-star-70-high-top-white-1_600x.jpg?v=1661925225" alt="Converse 70s Hi" />
+      <h2>Converse 70s Hi</h2>
+    </div>
+  </div>
+</section>
+
+<section class="products">
+  <div class="product">
+    <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/4400cce9-947e-48de-8b8f-4f1beb06c047/air-max-excee-womens-shoe-jKsgMj.jpg" alt="AirMax Xtreme" />
+    <div class="product-info">
+      <h3>AirMax Xtreme</h3>
+      <p class="prices">
+        <span class="sale">₹8,999</span>
+        <span class="original">₹12,500</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/d4413d66-0de9-486c-8f43-530963dc2905/wmns-air-jordan-1-retro-hi-og.png" alt="Retro High OG" />
+    <div class="product-info">
+      <h3>Retro High OG</h3>
+      <p class="prices">
+        <span class="sale">₹10,499</span>
+        <span class="original">₹13,999</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://www.superkicks.in/cdn/shop/products/1-3_c4a86ac6-b85f-46f2-96fa-cffc3ce36e53.jpg?v=1681121167&width=1946" alt="Nike Air Force 1" />
+    <div class="product-info">
+      <h3>Nike Air Force 1</h3>
+      <p class="prices">
+        <span class="sale">₹9,999</span>
+        <span class="original">₹13,299</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://crepdogcrew.com/cdn/shop/products/ADIDASYEEZYBOOST350V2ONYX.jpg?v=1755097128&width=2048" alt="Yeezy Boost 350" />
+    <div class="product-info">
+      <h3>Yeezy Boost 350</h3>
+      <p class="prices">
+        <span class="sale">₹18,999</span>
+        <span class="original">₹21,499</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_2000,h_2000/global/369666/02/sv01/fnd/IND/fmt/png/RS-X-Shoes" alt="Puma RS-X" />
+    <div class="product-info">
+      <h3>Puma RS-X</h3>
+      <p class="prices">
+        <span class="sale">₹6,499</span>
+        <span class="original">₹8,499</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcR0iAYnWD8LiIRZZiNSHKh3R4FGSk8S4VQLVgP5l4oWKFkcWJUTmPOeV8ft0phnALreligWntVX3zA9kuuUAuxbMtKutV_5uORbOtG8H4Nf1NVtyU4FtC9uSQU" alt="Converse 70s Hi" />
+    <div class="product-info">
+      <h3>Converse 70s Hi</h3>
+      <p class="prices">
+        <span class="sale">₹4,999</span>
+        <span class="original">₹6,499</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Shoe Wrack. All rights reserved.
+</footer>
+
+</body>
+</html>
