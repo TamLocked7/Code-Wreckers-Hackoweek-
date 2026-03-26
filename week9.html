@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIT Media Hub | Tejas Mahurkar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --accent-color: #ff0055;
+            --text-color: #ffffff;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--bg-color); color: var(--text-color); overflow-x: hidden; }
+
+        /* Modern Glass Navbar */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo { font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; }
+        .logo span { color: var(--accent-color); }
+
+        /* Cinematic Hero Section */
+        .video-hero {
+            height: 70vh;
+            width: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), var(--bg-color)),
+                        url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1600'); /* Placeholder for video thumbnail */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5%;
+        }
+        .hero-content h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; margin-bottom: 20px; }
+        .btn-play {
+            background: var(--text-color);
+            color: black;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.3s;
+            width: fit-content;
+        }
+        .btn-play:hover { background: var(--accent-color); color: white; transform: scale(1.05); }
+
+        /* Media Grid */
+        .container { padding: 50px 5%; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .category-tabs { display: flex; gap: 15px; }
+        .tab { padding: 8px 20px; border-radius: 20px; border: 1px solid var(--glass); font-size: 0.8rem; cursor: pointer; transition: 0.3s; }
+        .tab.active { background: var(--accent-color); border-color: var(--accent-color); }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .video-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #111;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .video-card:hover { transform: scale(1.05); z-index: 10; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+
+        .thumbnail { width: 100%; aspect-ratio: 16/9; object-fit: cover; opacity: 0.8; }
+        .video-card:hover .thumbnail { opacity: 1; }
+
+        .video-info { padding: 15px; background: linear-gradient(transparent, rgba(0,0,0,0.9)); position: absolute; bottom: 0; width: 100%; }
+        .video-title { font-weight: 700; font-size: 1rem; margin-bottom: 5px; }
+        .video-meta { font-size: 0.7rem; color: #aaa; }
+
+        /* Progress Bar (Visual only) */
+        .watch-progress { height: 3px; background: var(--accent-color); width: 60%; position: absolute; bottom: 0; left: 0; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SIT<span>PLAY</span></div>
+        <div class="category-tabs" style="margin-left: 20px;">
+            <div class="tab active">All Tech</div>
+            <div class="tab">Lectures</div>
+            <div class="tab">Events</div>
+        </div>
+        <div class="user-profile">TM</div>
+    </nav>
+
+    <header class="video-hero">
+        <div class="hero-content">
+            <p style="color: var(--accent-color); font-weight: 700; letter-spacing: 2px;">TRENDING AT SIT NAGPUR</p>
+            <h1>Web Dev Masterclass</h1>
+            <p style="max-width: 500px; margin-bottom: 30px; opacity: 0.7;">Join Tejas Mahurkar as he explains the core principles of modern UI/UX design in this exclusive laboratory session.</p>
+            <a href="#" class="btn-play">▶ Start Watching</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="section-header">
+            <h2>Recommended for You</h2>
+            <span style="font-size: 0.8rem; color: var(--accent-color);">See All</span>
+        </div>
+
+        <div class="video-grid">
+            <div class="video-card">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500" class="thumbnail">
+                <div class="video-info">
+                    <div class="video-title">Full Stack Basics</div>
+                    <div class="video-meta">12.5k views • 2 days ago</div>
+                    <div class="watch-progress" style="width: 80%;"></div>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500" class="thumbnail">
+                <div class="video-info">
+                    <div class="video-title">Hardware Lab Tour</div>
+                    <div class="video-meta">8k views • 1 week ago</div>
+                    <div class="watch-progress" style="width: 30%;"></div>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500" class="thumbnail">
+                <div class="video-info">
+                    <div class="video-title">Python Automation</div>
+                    <div class="video-meta">15k views • 3 days ago</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

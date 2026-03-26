@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIT-Cloud | Innovate at Nagpur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7000ff;
+            --secondary: #00e5ff;
+            --bg: #030712;
+            --card-bg: #111827;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: white; overflow-x: hidden; }
+
+        /* Animated Background Gradients */
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            filter: blur(100px);
+            opacity: 0.15;
+            z-index: -1;
+            border-radius: 50%;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(20%, 20%); }
+        }
+
+        /* Navbar */
+        nav { padding: 30px 10%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -1px; }
+        .nav-links a { color: #94a3b8; text-decoration: none; margin-left: 30px; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--secondary); }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 100px 10%; position: relative; }
+        .hero h1 { font-size: clamp(3rem, 8vw, 5rem); font-weight: 800; line-height: 1.1; margin-bottom: 25px; }
+        .gradient-text { background: linear-gradient(90deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: #94a3b8; font-size: 1.2rem; max-width: 600px; margin: 0 auto 40px; }
+
+        /* Buttons */
+        .btn { padding: 15px 35px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: 0.3s; display: inline-block; }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 20px rgba(112, 0, 255, 0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(112, 0, 255, 0.5); }
+
+        /* Features Grid */
+        .features { padding: 100px 10%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .f-card { background: var(--card-bg); padding: 40px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); transition: 0.4s; }
+        .f-card:hover { border-color: var(--secondary); transform: translateY(-10px); background: rgba(17, 24, 39, 0.8); }
+        .f-icon { width: 50px; height: 50px; background: rgba(0, 229, 255, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--secondary); font-size: 1.5rem; }
+        .f-card h3 { margin-bottom: 15px; font-size: 1.4rem; }
+        .f-card p { color: #94a3b8; line-height: 1.6; }
+
+        /* Stats Section */
+        .stats { display: flex; justify-content: center; gap: 80px; padding: 50px 10%; border-top: 1px solid rgba(255,255,255,0.05); }
+        .stat-item h2 { font-size: 2.5rem; color: var(--secondary); }
+        .stat-item p { color: #64748b; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        @media (max-width: 768px) {
+            .stats { flex-direction: column; text-align: center; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob"></div>
+
+    <nav>
+        <div class="logo">SIT<span style="color:var(--secondary)">CLOUD</span></div>
+        <div class="nav-links">
+            <a href="#">Features</a>
+            <a href="#">Pricing</a>
+            <a href="#">SIT Nagpur Hub</a>
+            <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.8rem;">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Deploy your code <br><span class="gradient-text">faster than ever.</span></h1>
+        <p>Built for the next generation of CSE students at SIT Nagpur. Secure, scalable, and stunningly fast.</p>
+        <div class="hero-btns">
+            <a href="#" class="btn btn-primary">Start Building Free</a>
+        </div>
+    </section>
+
+    <div class="stats">
+        <div class="stat-item"><h2>99.9%</h2><p>Uptime</p></div>
+        <div class="stat-item"><h2>25k+</h2><p>Developers</p></div>
+        <div class="stat-item"><h2>₹0</h2><p>For Students</p></div>
+    </div>
+
+    <section class="features">
+        <div class="f-card">
+            <div class="f-icon">⚡</div>
+            <h3>Edge Computing</h3>
+            <p>Deploy your applications to a global network of edge nodes for local latency in Nagpur.</p>
+        </div>
+        <div class="f-card">
+            <div class="f-icon">🔒</div>
+            <h3>End-to-End SSL</h3>
+            <p>Every SIT-Cloud project comes with automated SSL encryption and enterprise-grade security.</p>
+        </div>
+        <div class="f-card">
+            <div class="f-icon">🚀</div>
+            <h3>Auto Scaling</h3>
+            <p>Our infrastructure grows with your traffic, so you never have to worry about SIT event rushes.</p>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIT TechFest | Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-color: #00d2ff;
+            --gradient-bg: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--gradient-bg);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: var(--glass);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        /* Top Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 5px;
+            background: #eee;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        .progress-bar {
+            width: 65%; /* Shows 65% completion */
+            height: 100%;
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+
+        header { text-align: center; margin-bottom: 30px; }
+        header h1 { color: #2d3436; margin: 0; font-size: 1.8rem; }
+        header p { color: #636e72; font-size: 0.9rem; }
+
+        .input-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; color: #2d3436; margin-bottom: 8px; font-size: 0.85rem; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #edf2f7;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-color);
+            background: #f0fbff;
+        }
+
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin: 20px 0; font-size: 0.85rem; }
+        .checkbox-group input { width: auto; }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: #3a7bd5;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(58, 123, 213, 0.4);
+        }
+
+        .footer-note { text-align: center; font-size: 0.75rem; color: #b2bec3; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="progress-container"><div class="progress-bar"></div></div>
+        
+        <header>
+            <h1>SIT TechFest '24</h1>
+            <p>Innovate • Create • Celebrate</p>
+        </header>
+
+        <form id="regForm">
+            <div class="input-group">
+                <label>Full Name (as per SIT records)</label>
+                <input type="text" placeholder="e.g. Tejas Mahurkar" required>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label>PRN Number</label>
+                    <input type="text" placeholder="21010..." required>
+                </div>
+                <div class="input-group">
+                    <label>Year of Study</label>
+                    <select>
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Institutional Email Address</label>
+                <input type="email" value="tejas.amahurkar.batch2025@sitnagpur.siu.edu.in" readonly style="background: #f8f9fa; cursor: not-allowed;">
+            </div>
+
+            <div class="input-group">
+                <label>Select Your Track</label>
+                <select required>
+                    <option value="" disabled selected>Choose an event...</option>
+                    <option>Hackathon (24 Hours)</option>
+                    <option>UI/UX Design Sprint</option>
+                    <option>Robo-Wars</option>
+                    <option>Paper Presentation</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Special Requirements / Food Allergies</label>
+                <textarea rows="2" placeholder="Tell us if you need any specific accommodation"></textarea>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" required>
+                <span>I agree to follow the code of conduct of SIT Nagpur.</span>
+            </div>
+
+            <button type="submit">Complete Registration</button>
+        </form>
+
+        <div class="footer-note">
+            Organized by the Department of CSE, SIT Nagpur.
+        </div>
+    </div>
+
+</body>
+</html>

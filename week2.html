@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Nagpur Spice | Premium Dining</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #e67e22; /* Warm Orange/Terracotta */
+            --gold: #f1c40f;
+            --dark: #1a1a1a;
+            --light: #fffcf9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); color: var(--dark); }
+
+        /* Navigation */
+        nav { padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--accent); }
+
+        /* Hero Banner */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 10px; }
+
+        /* Menu Section */
+        .container { width: 90%; max-width: 1200px; margin: 50px auto; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 2.5rem; font-family: 'Playfair Display', serif; color: var(--dark); }
+        .section-title hr { width: 60px; height: 3px; background: var(--accent); border: none; margin: 10px auto; }
+
+        /* Food Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+        .food-card:hover { transform: translateY(-10px); }
+
+        .food-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .food-info { padding: 20px; }
+        .food-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .food-name { font-weight: 600; font-size: 1.1rem; }
+        .food-price { color: var(--accent); font-weight: bold; font-size: 1.2rem; }
+        .food-desc { font-size: 0.9rem; color: #666; margin-bottom: 15px; }
+
+        /* Tags */
+        .badge { font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; margin-right: 5px; }
+        .veg { border: 1px solid #27ae60; color: #27ae60; }
+        .non-veg { border: 1px solid #c0392b; color: #c0392b; }
+
+        .btn-order {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+            background: var(--dark);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .btn-order:hover { background: var(--accent); }
+
+        footer { text-align: center; padding: 40px; background: #fdf2e9; color: #666; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">The Nagpur Spice</div>
+        <div class="contact">📞 +91 98765 43210</div>
+    </nav>
+
+    <div class="hero">
+        <h1>Deliciously Indian</h1>
+        <p>Experience the authentic taste of Nagpur</p>
+    </div>
+
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Signature Menu</h2>
+            <hr>
+        </div>
+
+        <div class="menu-grid">
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1589187151032-573a91317445?auto=format&fit=crop&w=500&q=60" class="food-img" alt="Paneer Tikka">
+                <div class="food-info">
+                    <div class="food-header">
+                        <span class="food-name">Paneer Tikka <span class="badge veg">Veg</span></span>
+                        <span class="food-price">₹280</span>
+                    </div>
+                    <p class="food-desc">Cubes of paneer marinated in yogurt and spices, grilled to perfection in a tandoor.</p>
+                    <a href="#" class="btn-order">Add to Plate</a>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=500&q=60" class="food-img" alt="Butter Chicken">
+                <div class="food-info">
+                    <div class="food-header">
+                        <span class="food-name">Butter Chicken <span class="badge non-veg">Non-Veg</span></span>
+                        <span class="food-price">₹350</span>
+                    </div>
+                    <p class="food-desc">Creamy, tomato-based gravy with tender chicken pieces. A Nagpur favorite.</p>
+                    <a href="#" class="btn-order">Add to Plate</a>
+                </div>
+            </div>
+
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?auto=format&fit=crop&w=500&q=60" class="food-img" alt="Dal Tadka">
+                <div class="food-info">
+                    <div class="food-header">
+                        <span class="food-name">Nagpuri Dal Tadka <span class="badge veg">Veg</span></span>
+                        <span class="food-price">₹180</span>
+                    </div>
+                    <p class="food-desc">Yellow lentils tempered with cumin, garlic, and red chilies.</p>
+                    <a href="#" class="btn-order">Add to Plate</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 The Nagpur Spice Restaurant. Created for Web Dev Project.</p>
+    </footer>
+
+</body>
+</html>
